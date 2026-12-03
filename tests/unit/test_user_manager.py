@@ -1,6 +1,7 @@
 import pytest
-from app.models.user import User
-from app.services.user_manager import UserManager
+
+from models.user import User
+from services.user_manager import UserManager
 
 
 @pytest.fixture
@@ -75,6 +76,21 @@ def test_create_user_assigns_id_and_registers_user(manager: UserManager) -> None
     assert user.id == "custom_id_01"
     assert manager.get_by_id("custom_id_01") == user
     assert manager.get_by_username("nick4012") == user
+
+
+def test_create_user_rejects_duplicate_username(manager: UserManager) -> None:
+    manager.create_user(
+        name="User One",
+        username="dup_user",
+        password_hash="hash_1",
+    )
+
+    with pytest.raises(ValueError):
+        manager.create_user(
+            name="User Two",
+            username="DUP_USER",
+            password_hash="hash_2",
+        )
 
 
 def test_get_nonexistent_user_returns_none(manager: UserManager) -> None:

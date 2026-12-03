@@ -1,7 +1,7 @@
 import uuid
 import pytest
 
-from app.models.user import User
+from models.user import User
 
 
 def test_create_user_with_defaults():
@@ -34,11 +34,8 @@ def test_create_user_with_custom_id_and_inactive():
     assert user.is_active is False
 
 
-@pytest.mark.parametrize("invalid_id", ["", "   ", 123, None])
+@pytest.mark.parametrize("invalid_id", ["", "   ", 123])
 def test_invalid_user_id_raises_value_error(invalid_id):
-    if invalid_id is None:
-        pytest.skip("None gera UUID automático no _validate_id.")
-
     with pytest.raises(ValueError):
         User(
             name="Miguel",

@@ -1,13 +1,16 @@
 import re
 import uuid
 
+
 class User:
-    def __init__(self,
-                 name: str,
-                 username: str,
-                 password_hash: str,
-                 is_active: bool = True,
-                 user_id: str | None = None):
+    def __init__(
+        self,
+        name: str,
+        username: str,
+        password_hash: str,
+        is_active: bool = True,
+        user_id: str | None = None,
+    ) -> None:
         self.id = self._validate_id(user_id)
         self.name = self._validate_name(name)
         self.username = self._validate_username(username)
@@ -23,16 +26,20 @@ class User:
         if not isinstance(user_id, str) or not user_id.strip():
             raise ValueError("User id must be a non-empty string.")
         return user_id.strip()
-    
-    def _validate_name(self,name:str) -> str:
-        if not isinstance(name,str):
+
+    def _validate_name(self, name: str) -> str:
+        if not isinstance(name, str):
             raise ValueError("Name must be a string.")
 
         cleaned_name = name.strip()
         if not (2 <= len(cleaned_name) <= 32):
             raise ValueError("Name must be between 2 and 32 characters.")
 
-        if not re.fullmatch(r"[^\W\d_]+(?: [^\W\d_]+)*", cleaned_name, flags=re.UNICODE): 
+        if not re.fullmatch(
+            r"[^\W\d_]+(?: [^\W\d_]+)*",
+            cleaned_name,
+            flags=re.UNICODE,
+        ):
             raise ValueError("Name must contain only letters and single spaces.")
 
         return cleaned_name
@@ -45,9 +52,10 @@ class User:
         if not (4 <= len(cleaned_username) <= 16):
             raise ValueError("Username must be between 4 and 16 characters.")
 
-        # Aceita apenas letras (com acentos), números e underline (_)
         if not re.fullmatch(r"\w+", cleaned_username, flags=re.UNICODE):
-            raise ValueError("Username must contain only letters, numbers, and underscores.")
+            raise ValueError(
+                "Username must contain only letters, numbers, and underscores."
+            )
 
         return cleaned_username.lower()
 
@@ -55,7 +63,3 @@ class User:
         if not isinstance(password_hash, str) or not password_hash.strip():
             raise ValueError("Password hash must be a non-empty string.")
         return password_hash.strip()
-    
- 
-
-   

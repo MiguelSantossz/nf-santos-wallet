@@ -1,18 +1,25 @@
+# repositories/wallet_repository.py
 from models.wallet import Wallet
-from models.user import User
+
 
 class InMemoryWalletRepository:
-
     def __init__(self) -> None:
-        self._wallets_by_id: dict[str, Wallet] = {}
+        self._wallets_by_user_id: dict[str, Wallet] = {}
 
-    def save_wallet(self, id_wallet: dict[str, Wallet]) -> None:
-        if not isinstance(id_wallet ,dict):
-            raise TypeError("Expected a Dict instance.")
-        self._wallets_by_id.update(id_wallet)
+    def save_wallet(self, wallet: Wallet) -> None:
+        if not isinstance(wallet, Wallet):
+            raise TypeError("Expected a Wallet instance.")
+        self._wallets_by_user_id[wallet.user_id] = wallet
 
-    def get_by_id(self, wallet_id: str) -> Wallet | None:
-        if not isinstance(wallet_id, str) or not wallet_id.strip():
+    def get_by_user_id(self, user_id: str) -> Wallet | None:
+        if not isinstance(user_id, str) or not user_id.strip():
             return None
-        return self._wallets_by_id.get(wallet_id.strip())
-            
+        return self._wallets_by_user_id.get(user_id.strip())
+
+    def delete_by_user_id(self, user_id: str) -> bool:
+        if not isinstance(user_id, str) or not user_id.strip():
+            return False
+        return self._wallets_by_user_id.pop(user_id.strip(), None) is not None
+
+    def list_wallets(self) -> list[Wallet]:
+        return list(self._wallets_by_user_id.values())
