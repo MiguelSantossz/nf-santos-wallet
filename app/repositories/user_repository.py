@@ -1,4 +1,6 @@
 from models.user import User
+
+
 class InMemoryUserRepository:
 
     def __init__(self) -> None:
