@@ -1,8 +1,10 @@
-from decimal import Decimal, InvalidOperation, ROUND_UNNECESSARY
+from decimal import Decimal, InvalidOperation
 
 class Wallet:
     def __init__(self, user_id: str) -> None:
-        if not isinstance(user_id,str) or not user_id.strip():
+        if not isinstance(user_id, str):
+            raise TypeError("user_id must be a string.")
+        if not user_id.strip():
             raise ValueError("user_id must be a non-empty string.")
         
         self.user_id = user_id.strip()
@@ -38,20 +40,20 @@ class Wallet:
     @staticmethod
     def validate_value(number: str) -> Decimal:
         if not isinstance(number, str):
-            raise TypeError("The value must be a formated string. (ex.: '150.00').")
+            raise TypeError("The value must be a formatted string. (ex.: '150.00').")
 
         try:
             value = Decimal(number.strip())
         except InvalidOperation:
-            raise ValueError(f"invalid value: '{number}'.") 
+            raise ValueError(f"Invalid value: '{number}'.") 
 
         if not value.is_finite():
             raise ValueError("The value must be finite.")
 
         if value <= Decimal("0.00"):
-            raise ValueError("The value must be a number bigger than 0.")
+            raise ValueError("The value must be a number greater than 0.")
 
-        try:
-            return value.quantize(Decimal("0.01"), rounding=ROUND_UNNECESSARY)
-        except InvalidOperation:
-            raise ValueError("The value can't have more than 2 decimal cases.")
+        if value.as_tuple().exponent < -2:
+            raise ValueError("The value can't have more than 2 decimal places.")
+
+        return value.quantize(Decimal("0.01"))
