@@ -1,4 +1,3 @@
-```markdown
 # NF Santos Wallet — V2
 
 A modular personal finance and portfolio application built in Python with a layered architecture, domain invariants, and automated unit tests.
@@ -35,42 +34,28 @@ NF Santos Wallet V2 provides user authentication, account management, wallet cas
    ```bash
    git clone <repository-url>
    cd NF-SANTOS-WALLET-V2
-
-```
+   ```
 
 2. **Create and activate a virtual environment**
-```bash
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# Linux/macOS
-source .venv/bin/activate
-
-```
-
+   ```bash
+   python -m venv .venv
+   # Windows
+   .venv\Scripts\activate
+   # Linux/macOS
+   source .venv/bin/activate
+   ```
 
 3. **Install dependencies**
-```bash
-pip install -r requirements.txt
-
-```
-
+   ```bash
+   pip install -r requirements.txt
+   ```
 
 4. **Run tests**
-```bash
-pytest
-
-```
-
+   ```bash
+   pytest
+   ```
 
 5. **Run the CLI**
-```bash
-python app/main.py
-
-```
-
-
-
-```
-
-```
+   ```bash
+   python app/main.py
+   ```
