@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from uuid import UUID, uuid4
 
-from app.models.transaction_type import TransactionType
+from models.transaction_type import TransactionType
 
 
 @dataclass(frozen=True)

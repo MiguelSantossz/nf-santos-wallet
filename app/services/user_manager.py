@@ -1,5 +1,5 @@
-from app.models.user import User
-from app.repositories.user_repository import InMemoryUserRepository
+from models.user import User
+from repositories.user_repository import InMemoryUserRepository
 
 
 class UserManager:

@@ -1,7 +1,7 @@
 from decimal import Decimal, InvalidOperation
 
-from app.models.transaction import Transaction
-from app.models.transaction_type import TransactionType
+from models.transaction import Transaction
+from models.transaction_type import TransactionType
 
 
 class Wallet:
